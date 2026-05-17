@@ -39,7 +39,7 @@
         QRL "[omitted]"
         Set [
           EffectSubscription [
-            VNode "14AAA"
+            VNode "12AAA"
             {string} ":"
             Constant null
           ]
@@ -68,7 +68,7 @@
                 RootRef [omitted]
               ]
               {number} 7
-              VNode "16A"
+              VNode "14A"
               EffectSubscription [
                 RootRef [omitted]
                 {string} "."
@@ -126,7 +126,7 @@
       RootRef [omitted]
       Set [
         EffectSubscription [
-          VNode "1J"
+          VNode "1H"
           {string} ":"
           Constant null
         ]
@@ -228,7 +228,7 @@
       Constant null
     ]
     EffectSubscription [
-      VNode "14A"
+      VNode "12A"
       {string} ":"
       Constant null
     ]
@@ -323,7 +323,7 @@
             RootRef [omitted]
           ]
           {number} 7
-          VNode "10"
+          VNode "8"
           EffectSubscription [
             RootRef [omitted]
             {string} "href"
