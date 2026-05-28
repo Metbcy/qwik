@@ -25,21 +25,23 @@ import type { DocumentHeadValue } from './types';
  * @public
  */
 export const DocumentHeadTags = component$((props: DocumentHeadValue) => {
-  let head = useDocumentHead();
-  if (props) {
-    head = { ...head, ...props };
-  }
+  const head = useDocumentHead();
+  const title = props.title ?? head.title;
+  const meta = props.meta ?? head.meta;
+  const links = props.links ?? head.links;
+  const styles = props.styles ?? head.styles;
+  const scripts = props.scripts ?? head.scripts;
 
   return (
     <>
-      {head.title && <title>{head.title}</title>}
-      {head.meta.map((m) => (
+      {title && <title>{title}</title>}
+      {meta.map((m) => (
         <meta {...m} />
       ))}
-      {head.links.map((l) => (
+      {links.map((l) => (
         <link {...l} />
       ))}
-      {head.styles.map((s) => {
+      {styles.map((s) => {
         // Support for the old `props` property
         const props = s.props || s;
         return (
@@ -50,7 +52,7 @@ export const DocumentHeadTags = component$((props: DocumentHeadValue) => {
           />
         );
       })}
-      {head.scripts.map((s) => {
+      {scripts.map((s) => {
         // Support for the old `props` property
         const props = s.props || s;
         return (

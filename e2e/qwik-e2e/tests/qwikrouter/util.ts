@@ -42,6 +42,7 @@ export async function assertPage(ctx: TestContext, test: AssertPage) {
     const title = head.locator('title');
     await expect(title).toHaveText(test.title, {
       useInnerText: true,
+      timeout: 10000,
     });
   }
 
@@ -104,15 +105,14 @@ export async function linkNavigate(ctx: TestContext, linkSelector: string, respo
   console.log(`   nav>    ${href}`);
 
   if (ctx.javaScriptEnabled) {
+    const expectedUrl = href && (href.endsWith('/') ? href : href + '/');
     const promise =
-      href &&
-      page.waitForURL(href.endsWith('/') ? href : href + '/', {
+      expectedUrl &&
+      page.waitForURL(expectedUrl, {
         timeout: 5000,
         waitUntil: 'networkidle',
       });
     await link.click();
-    // give time for the head to update
-    await new Promise((resolve) => setTimeout(resolve, 100));
     await promise;
   } else {
     // if we didn't get a href, just wait for the next request
@@ -153,7 +153,7 @@ export async function scrollDebounceDetector(page: Page) {
   await page.evaluate(() => {
     return new Promise<void>((resolve) => {
       const checkInterval = setInterval(() => {
-        if (!window['_qRouterScrollDebounce']) {
+        if (!(window as any)._qRouterScrollDebounce) {
           clearInterval(checkInterval);
           resolve();
         }

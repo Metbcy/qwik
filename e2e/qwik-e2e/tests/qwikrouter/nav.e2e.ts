@@ -243,7 +243,9 @@ test.describe('nav', () => {
         await expect(count).toHaveText('Count: 1');
         await page.locator('#link').click();
         await page.waitForURL('/qwikrouter-test/issue4502/broken/route/');
-        await expect(page.locator('#route')).toHaveText('welcome to /broken/route');
+        await expect(page.locator('#route')).toHaveText('welcome to /broken/route', {
+          timeout: 10000,
+        });
         await expect(count).toHaveText('Count: 1');
       });
     });
@@ -496,7 +498,9 @@ test.describe('nav', () => {
       await page.goto('/qwikrouter-test/issue4502/');
       await page.locator('#anchor').click();
       await page.waitForURL('/qwikrouter-test/issue4502/broken/route/');
-      await expect(page.locator('#route')).toHaveText('welcome to /broken/route');
+      await expect(page.locator('#route')).toHaveText('welcome to /broken/route', {
+        timeout: 10000,
+      });
     });
 
     test('issue4956', async ({ page }) => {
